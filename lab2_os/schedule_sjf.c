@@ -29,6 +29,19 @@ void add(char *name, int priority, int burst) {
 }
 
 void schedule() {
+    // Сортируем задачи по возрастанию burst (SJF)
+    struct node *i, *j;
+    for (i = taskList; i != NULL; i = i->next) {
+        for (j = i->next; j != NULL; j = j->next) {
+            if (i->task->burst > j->task->burst) {
+                // Меняем местами задачи
+                Task *temp = i->task;
+                i->task = j->task;
+                j->task = temp;
+            }
+        }
+    }
+    
     struct node *current = taskList;
     while (current != NULL) {
         Task *task = current->task;

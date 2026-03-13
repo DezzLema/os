@@ -10,8 +10,8 @@ int main(int argc, char *argv[]) {
     FILE *batchFile = NULL;
 
     if (realpath(argv[0], shell_path) != NULL) {
-        setenv("shell", shell_path, 1);    // для пункта 1.i
-        setenv("parent", shell_path, 1);   // для пункта 2
+        setenv("shell", shell_path, 1);
+        setenv("parent", shell_path, 1);
     }
 
     // Пытаемся открыть файл для пакетной обработки
